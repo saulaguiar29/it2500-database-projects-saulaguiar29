@@ -1,0 +1,13 @@
+on: [push]
+
+jobs:
+  grading_job:
+    #runs-on: ubuntu-latest
+    runs-on: self-hosted
+    name: Grade things
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+    - name: Run my grader
+      id: grademe
+      uses: utahtech-it2500/grade-action@main
