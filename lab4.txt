@@ -1,11 +1,11 @@
 show tables;
-select * from authors;
+describe authors;
 select emp_id, emp_name from employees;
 select distinct state from publishers;
 select title_id, title_name, price from titles order by price desc;
 select title_id, title_name from titles where type like '%children';
 select title_id, title_name from titles where not type = 'history' and not type = 'biography';
-select au_id, au_fname, phone from authors where phone like '%549%';
-select au_id, au_fname, zip from authors where zip between 90000 and 999999;
-select au_id, au_fname, state from authors where state in ('NY', 'CA');
+select au_id, au_fname, au_lname, phone from authors where phone like '%549%';
+select au_id, au_fname, au_lname, zip from authors where zip between 90000 and 999999;
+select au_id, au_fname, au_lname, state from authors where state in ('NY', 'CA');
 
