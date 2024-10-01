@@ -1,4 +1,4 @@
-select title_id, title_name, price, 0.10 as "Discount", price* (1 - 0.10) as "New Price" from titles;
+select title_id, title_name, price, 0.10 as "Discount", price * .90  as "New Price" from titles;
 select concat(au_lname, ', ', au_fname)  as "Name" from authors;
 select concat(upper(substr(au_lname,1, 3)), substr(phone,9,4)) as "Search ID", concat(au_lname, ', ', au_fname) as "Name" from authors;
 select au_lname, length(au_lname) as "Length" from authors;
