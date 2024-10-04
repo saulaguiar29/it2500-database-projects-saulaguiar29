@@ -1,7 +1,7 @@
-select format(avg(price),2) as "Averaged Price" from titles;
+select format(avg(price),2) as "Average Price" from titles;
 select count(title_id) as Qty from titles;
 select format(sum(sales * price) , 2) as Volume from titles;
-select type, format(avg(pages), 0) as "Average Pages" from titles group by type order by type;
+select type, round(avg(pages), 0) as "Average Pages" from titles group by type order by type;
 select type, format(avg(pages), 0) as "Average Pages" from titles group by type having avg(pages) > 500 order by type;select type, format(avg(pages), 0) as "Average Pages" from titles group by type having avg(pages) > 500 order by avg(pages) asc;
 select count( distinct state) as "Number of States" from authors;
 select state, count(state) as "# of Authors" from authors group by state order by state;
