@@ -1,0 +1,9 @@
+select Name, Speed from Pokemon order by Speed;
+select distinct Name from Pokemon order by Name desc;
+select distinct Name, Type1 from Pokemon where Type1 in ('Dragon', 'Poison','Fairy' )  order by Name ;
+select distinct  concat(substr(Name,1,4), '_', Type1) as 'Nickname and Type' from Pokemon where Name like 'a%' order by 1;
+select distinct  Name, HP, HP *1.10 as 'HP Increased' from  Pokemon where Name like 'J%' order by Name asc ;
+select Type1, count(Type1) as 'Count'  from Pokemon where Type1 in ('Flying', 'Fairy') group by Type1 order by Type1 desc;
+select Type1, format(avg(Attack),2) as 'Average Attack', format(avg(Defense),2) as 'Average Defense' from Pokemon where Type1 in ('Bug','Dark', 'Dragon') group by Type
+1 order by Type1;   
+  
