@@ -1,0 +1,8 @@
+describe IMDB_Top100;
+select Series_Title, Released_Year from IMDB_Top100 order by Released_Year;
+select Series_Title, Released_Year from IMDB_Top100 having Released_Year < 2000 order by Released_Year desc;
+select substr(Series_Title,1, 10) as 'Show', Meta_score, Meta_score *1.10 as 'Updated Score' from IMDB_Top100
+having Meta_score * 1.10 > 90 order by Meta_score asc;
+select Series_Title, Genre, Certificate from IMDB_Top100 where Genre like 'Crime%';
+select format(avg(IMDB_Rating),1) as 'Average Rating' from IMDB_Top100;
+select Released_Year, count(Released_Year) as'Count' from IMDB_Top100 group by Released_Year  having count(Released_Year ) >=2 order by Released_Year asc ;
