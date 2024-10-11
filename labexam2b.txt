@@ -1,4 +1,5 @@
 select distinct Major from f24_classIntro order by Major asc;
 select Spirit_Animal from f24_classIntro where not Spirit_Animal = 'blubfish' and not Spirit_Animal = 'wolf' order by Spirit_Animal desc;
 select distinct Childhood_Sport from f24_classIntro where Childhood_Sport like '%ball' order by Childhood_Sport asc;
-
+select Major;
+select Major, count(Major) as 'Count' from f24_classIntro group by Major order by Count(Major) desc;
