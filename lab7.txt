@@ -1,22 +1,10 @@
-select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publi
-shers on titles.pub_id = publishers.pub_id;
+select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publishers on titles.pub_id = publishers.pub_id;
 select titles.title_id, titles.title_name, authors.au_lname  from title_authors join titles on titles.title_id = title_authors.title_id join authors on title_authors.au_id = authors.au_id;
 select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publishers on titles.pub_id = publishers.pub_id where publishers.state = 'CA';
 select titles.type, count(titles.type) as "Number" from titles inner join publishers on titles.pub_id = publishers.pub_id where publishers.state = 'CA' group by type order by  type asc;
 select count(empsales.emp_id) as '# Employees', sum(sales) as 'Total Sales' from empsales;
 select count(empsales.emp_id) as '# Employees', sum(sales) as 'Total Sales' from empsales left join employees on empsales.emp_id = employees.emp_id;
- SELECT empsales.emp_id, employees.emp_name, empsales.sales
-    -> FROM empsales
-    -> LEFT JOIN employees ON empsales.emp_id = employees.emp_id;
+SELECT empsales.emp_id, employees.emp_name, empsales.sales FROM empsales LEFT JOIN employees ON empsales.emp_id = employees.emp_id;
 select employees.emp_id, employees.emp_name, empsales.sales from employees left join empsales on empsales.emp_id = employees.emp_id;
- SELECT empsales.emp_id, employees.emp_name, empsales.sales
-    -> FROM empsales
-    -> LEFT JOIN employees ON empsales.emp_id = employees.emp_id
-    -> UNION
-    -> SELECT employees.emp_id, employees.emp_name, empsales.sales
-    -> FROM employees
-    -> LEFT JOIN empsales ON employees.emp_id = empsales.emp_id;
-SELECT h.emp_id, e1.emp_name, h.boss_id, e2.emp_name
-    -> FROM hier h
-    -> LEFT JOIN employees e1 ON h.emp_id = e1.emp_id
-    -> LEFT JOIN employees e2 ON h.boss_id = e2.emp_id;
+ SELECT empsales.emp_id, employees.emp_name, empsales.sales FROM empsales LEFT JOIN employees ON empsales.emp_id = employees.emp_id UNION SELECT employees.emp_id, employees.emp_name, empsales.sales FROM employees LEFT JOIN empsales ON employees.emp_id = empsales.emp_id;
+SELECT h.emp_id, e1.emp_name, h.boss_id, e2.emp_name FROM hier h LEFT JOIN employees e1 ON h.emp_id = e1.emp_id LEFT JOIN employees e2 ON h.boss_id = e2.emp_id;
