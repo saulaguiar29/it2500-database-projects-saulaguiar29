@@ -1,5 +1,5 @@
-select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publishers on titles.pub_id = publishers.pub_id;
-select titles.title_id, titles.title_name, authors.au_lname  from title_authors join titles on titles.title_id = title_authors.title_id join authors on title_authors.au_id = authors.au_id;
+select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publishers on titles.pub_id = publishers.pub_id order by publishers.pub_name;
+select titles.title_id, titles.title_name, authors.au_lname  from titles join title_authors on titles.title_id = title_authors.title_id join authors on title_authors.au_id = authors.au_id where title_authors.au_order = 1;
 select titles.title_id, titles.title_name, publishers.pub_id, publishers.pub_name from titles inner join publishers on titles.pub_id = publishers.pub_id where publishers.state = 'CA';
 select titles.type, count(titles.type) as "Number" from titles inner join publishers on titles.pub_id = publishers.pub_id where publishers.state = 'CA' group by type order by  type asc;
 select count(empsales.emp_id) as '# Employees', sum(sales) as 'Total Sales' from empsales;
