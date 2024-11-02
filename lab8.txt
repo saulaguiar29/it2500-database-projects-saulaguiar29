@@ -1,5 +1,6 @@
 select spj.jid as 'Jobs with Suppliers in London' from spj join p on spj.pid = p.pid  join j on spj.jid = j.jid join s on spj.sid = s.sid where s.city = 'London';
-select jid as 'Jobs with Suppliers in London' from spj where sid in (select sid from s where city = 'London');
+select jid as 'Job with Suppliers in London' from spj where pid in (select pid from p where city = 'London') and
+jid in(select jid from j) and sid in (select sid from s where city = 'London');
 select distinct spj.jid as 'Jobs That Use Red Parts' from spj join p on spj.pid = p.pid  join j on spj.jid = j.jid join s on spj.sid = s.sid where p.color = 'Red';
 select distinct jid as 'Jobs That Use Red Parts' from spj where pid in (select pid from p where color = 'Red')order by 1;
 SELECT spj.jid AS 'JobID', spj.pid AS 'PartID', spj.sid AS 'SupplierID', spj.qty AS 'Qty > Average'  FROM spj WHERE spj.qty > (SELECT AVG(qty) FROM spj) order by spj.qty;
