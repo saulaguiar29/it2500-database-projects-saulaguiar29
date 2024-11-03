@@ -3,7 +3,7 @@ select jid as 'Jobs with Suppliers in London' from spj where sid in ( select sid
 select distinct spj.jid as 'Jobs That Use Red Parts' from spj join p on spj.pid = p.pid  join j on spj.jid = j.jid join s on spj.sid = s.sid where p.color = 'Red';
 select distinct jid as 'Jobs That Use Red Parts' from spj where pid in (select pid from p where color = 'Red')order by 1;
 SELECT spj.jid AS 'JobID', spj.pid AS 'PartID', spj.sid AS 'SupplierID', spj.qty AS 'Qty > Average'  FROM spj WHERE spj.qty > (SELECT AVG(qty) FROM spj) order by spj.qty;
-select city as 'Cities with Supplier or Job' from ( select city from s union select city from j) as cities order by 1;
+select distinct city as 'Cities with Supplier or Job' from ( select city from s union select city from j) as cities order by 1;
 select city as 'Cities with Supplier or Job' from ( select city from s union select city from j union select city from p)  as cities order by city desc;
 select city as 'Cities with Supplier and a Job' from (select city from s intersect select city from j ) as cities order by case when city = 'Paris' then 1 when city = 'Athens' then 2 when city = 'London' then 3 else 4 end;
 select city as 'Cities with Supplier, Job, and Part' from ( select city from s intersect select city from j intersect select city from p)  as cities order by city desc;
