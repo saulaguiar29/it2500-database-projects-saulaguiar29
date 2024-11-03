@@ -6,5 +6,5 @@ SELECT spj.jid AS 'JobID', spj.pid AS 'PartID', spj.sid AS 'SupplierID', spj.qty
 select city as 'Cities with Supplier or Job' from s union select city from j order by 1;
 SELECT city as 'Cities with Supplier or Job'  FROM s UNION  SELECT city FROM j UNION  SELECT city FROM p order by 1 desc;
 select distinct s.city as 'Cities With Supplier and a Job' from s join j on s.city = j.city;
-select distinct s.city as 'Cities with Supplier, Job, and Part' from s join j on s.city = j.city join  p on j.city = p.city order by 1 desc;
-SELECT city AS 'Cities with Suppliers and Jobs but no Parts' FROM (     (SELECT city FROM s EXCEPT SELECT city FROM p)     UNION     (SELECT city FROM j EXCEPT SELECT city FROM p) ) AS cities;
+select distinct s.city as 'Cities With Supplier, Job, and Part' from s join j on s.city = j.city join  p on j.city = p.city order by 1 desc;
+select s.city as 'Cities with Suppliers and Jobs but no Parts' from s where not exists (select city from p where p.city =s.city) union select j.city from j where not exists(select city from p where p.city = j.city);
