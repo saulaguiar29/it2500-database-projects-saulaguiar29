@@ -1,5 +1,5 @@
 select 1;
-select  distinct Teams.name, HomeGames.games from Teams join HomeGames on Teams.teamID
+select  distinct Teams.name as 'Teams.name', HomeGames.games as 'HomeGames.games' from Teams join HomeGames on Teams.teamID
  = HomeGames.team_key  where HomeGames.year_key  = '1880' order by 1;
 select 3;
 select 4;
