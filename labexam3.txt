@@ -1,18 +1,18 @@
 select 1;
 select  distinct Teams.name as 'Teams.name', HomeGames.games as 'HomeGames.games' from Teams join HomeGames on Teams.teamID
  = HomeGames.team_key  where HomeGames.year_key  = '1880' order by 1;
-select 3;
+select Parks.park_name as 'Parks.park_name', Parks.city as 'Parks.city', Parks.state as 'Parks.state', HomeGames.attendance as 'HomeGames.attendance', HomeGames.year_key as 'HomeGames.year_key' from Parks join HomeGames on Parks.park_key  = HomeGames.park_key where HomeGames.attendance > 4000000 order by year_key;
 select 4;
 select 5;
 select 6;
 select 7;
-select 8;
+select Parks.park_name as 'Parks.park_name', Parks.state as 'Parks.state', (select sum(attendance) from HomeGames where HomeGames.park_key = Parks.park_key) as 'total_attendance' from Parks where Parks.state = 'CA' order by Parks.park_name;
 select 9;
 select 10;
 select 11;
 select 12;
-select 13;
-select 14;
+select Parks.park_key  as 'Parks.park_key' from Parks where not exists (select park_key from HomeGames where HomeGames.park_key = Parks.park_key );
+select distinct park_key as 'HomeGames.park_key', sum(attendance) as 'SUM(attendance)' from HomeGames group by park_key Having sum(attendance) > (select avg(attendance) from HomeGames)  order by 2;
 select 15;
 select 16;
 select 17;
