@@ -1,5 +1,5 @@
 select 1;
-select  distinct Teams.name as 'Teams.name', HomeGames.games as 'HomeGames.games' from Teams join HomeGames on Teams.teamID
+select distinct Teams.name as 'Teams.name', HomeGames.games as 'HomeGames.games' from Teams join HomeGames on Teams.teamID
  = HomeGames.team_key  where HomeGames.year_key  = '1880' order by 1;
 select Parks.park_name as 'Parks.park_name', Parks.city as 'Parks.city', Parks.state as 'Parks.state', HomeGames.attendance as 'HomeGames.attendance', HomeGames.year_key as 'HomeGames.year_key' from Parks join HomeGames on Parks.park_key  = HomeGames.park_key where HomeGames.attendance > 4000000 order by year_key;
 select 4;
