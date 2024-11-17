@@ -5,7 +5,7 @@ UPDATE titles SET pubdate = '2024-01-01' WHERE title_id IN ('T14', 'T15', 'T16',
 UPDATE titles SET type = 'computer' WHERE title_id IN ('T14', 'T15', 'T16', 'T17', 'T18');
 UPDATE titles SET price = price * 0.80  WHERE type = 'history';
 CREATE TABLE abc_titles AS SELECT * FROM titles WHERE type = 'psychology';
-CREATE TABLE abc_publishers AS SELECT  p.* FROM publishers p JOIN abc_titles t ON p.pub_id = t.pub_id;
+CREATE TABLE abc_publishers AS SELECT DISTINCT p.* FROM publishers p WHERE p.pub_id IN (SELECT DISTINCT pub_id FROM abc_titles);
 CREATE TABLE abc_title_authors AS SELECT DISTINCT ta.* FROM title_authors ta JOIN abc_titles t ON ta.title_id = t.title_id;
 CREATE TABLE abc_authors AS SELECT DISTINCT a.* FROM authors a  JOIN abc_title_authors ta on a.au_id = ta.au_id;
 SELECT * FROM titles WHERE type = 'psychology';
