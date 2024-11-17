@@ -12,8 +12,8 @@ SELECT * FROM titles WHERE type = 'psychology';
 DELETE FROM titles WHERE type = 'psychology';
 SELECT * FROM publishers WHERE pub_id IN (SELECT pub_id FROM titles WHERE type = 'psychology');
 DELETE FROM publishers WHERE pub_id IN (SELECT pub_id FROM titles WHERE type = 'psychology');
-SELECT * FROM title_authors WHERE title_id IN (SELECT title_id FROM titles WHERE type = 'psychology');
-DELETE FROM title_authors WHERE title_id IN (SELECT title_id FROM titles WHERE type = 'psychology';
+SELECT * FROM title_authors WHERE title_id NOT IN (SELECT title_id FROM titles);
+DELETE FROM title_authors WHERE title_id  NOT IN (SELECT title_id FROM titles); 
 SELECT a.* FROM authors a JOIN title_authors ta ON a.au_id = ta.au_id JOIN titles t ON ta.title_id = t.title_id WHERE t.type = 'psychology';
 DELETE a FROM authors a JOIN title_authors ta ON a.au_id = ta.au_id JOIN titles t ON ta.title_id = t.title_id WHERE t.type = 'psychology';
 
