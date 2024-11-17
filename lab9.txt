@@ -1,5 +1,5 @@
 INSERT INTO titles (title_id, title_name, price, pub_id,contract) VALUES ('T14', 'OCA', 29.95, 'P02', 1), ('T15', 'OCP', 39.95, 'P02', 1),('T16', 'A+', 29.95, 'P02', 1),('T17', 'NET+', 29.95, 'P02', 1), ('T18', 'LINUX+', 29.95, 'P02', 1);
-UPDATE title_authors SET au_order = 1, royalty_share = 1.00 WHERE title_id IN ('T14', 'T15', 'T16', 'T17', 'T18')  AND au_id = 'A05';
+INSERT INTO title_authors (title_id, au_id, au_order, royalty_share) VALUES ('T14', 'A05', 1 , 1.00), ('T15', 'A05', 1, 1.00), ('T16', 'A05', 1, 1.00), ('T17', 'A05', 1, 1.00), ('T18', 'A05', 1, 1.00);
 UPDATE titles SET sales = 0 WHERE title_id  IN ('T14', 'T15', 'T16', 'T17', 'T18');
 UPDATE titles SET pubdate = '2024-01-01' WHERE title_id IN ('T14', 'T15', 'T16', 'T17', 'T18'); 
 UPDATE titles SET type = 'computer' WHERE title_id IN ('T14', 'T15', 'T16', 'T17', 'T18');
