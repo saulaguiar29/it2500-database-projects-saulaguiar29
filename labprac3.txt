@@ -1,8 +1,6 @@
-select distinct AwardsPlayers.playerID, AwardsPlayers.awardID, AwardsPlayers.yearId from AllstarFull  join AwardsPlayers on AllstarFull.playerID =  AwardsPlayers.playerID where AwardsPlayers.awardID = 'Triple Crown';
+select distinct AwardsPlayers.playerID, AwardsPlayers.awardID, AwardsPlayers.yearId from AllstarFull  join AwardsPlayers on AllstarFull.playerID =  AwardsPlayers.playerID where AwardsPlayers.awardID = 'Triple Crown' order by 3;
 select distinct AllstarFull.playerID from AllstarFull where AllstarFull.playerID  like 'a%' and playerID not in ( select AwardsPlayers.playerID  from AwardsPlayers);
-select playerID , yearID  from ManagersHalf where teamID = 'SLN' union select null as playerID, yearID from Te
-amsHalf where teamID = 'SLN';
-select playerID , yearID  from ManagersHalf where teamID = 'SLN' union all select null as playerID, yearID fro
-m TeamsHalf where teamID = 'SLN';
+select playerID , yearID  from ManagersHalf where teamID = 'SLN' union select null as playerID, yearID from TeamsHalf where teamID = 'SLN';
+select playerID , yearID  from ManagersHalf where teamID = 'SLN' union all select null as playerID, yearID from TeamsHalf where teamID = 'SLN';
 select distinct mh.playerID, mh.yearID, tf.franchName from ManagersHalf mh, TeamsFranchises tf where mh.teamID like 'B%' limit 495;
 
