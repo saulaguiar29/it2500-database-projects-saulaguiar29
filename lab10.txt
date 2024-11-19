@@ -19,3 +19,4 @@ GRANT SELECT ON dept1 TO 'Boyd'@'%';
 GRANT SELECT ON dept2_m TO 'Jim'@'%';
 GRANT SELECT, UPDATE (bday) ON payroll TO 'Janet'@'%';
 GRANT ALL PRIVILEGES ON redflame.* TO 'Jack'@'%';
+ 
