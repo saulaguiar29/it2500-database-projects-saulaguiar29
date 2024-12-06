@@ -6,7 +6,11 @@ CREATE TABLE Checkout (
     ReturnDate DATE DEFAULT NULL,
     DueDate DATE DEFAULT NULL,
     Fee DECIMAL(6, 2) DEFAULT 0.00 CHECK (Fee <= 999.99),
-    LibrarianID CHAR(10) NOT NULL,);
+    LibrarianID CHAR(10) NOT NULL,
+    FOREIGN KEY (MemberID) REFERENCES Members(MemberID),
+    FOREIGN KEY (BookID) REFERENCES Books(BookID),
+    FOREIGN KEY (LibrarianID) REFERENCES Librarians(LibrarianID)
+);
 INSERT INTO Checkout (CheckoutID, MemberID, BookID, CheckoutDate, ReturnDate, LibrarianID) VALUES
 ('C001', 'M001', 'B001', '2024-11-01', '2024-11-7','L001'),
 ('C002', 'M002', 'B002', '2024-11-02', '2024-11-4', 'L001'),
