@@ -1,4 +1,12 @@
-CREATE TABLE Checkout( CheckoutID CHAR(10) PRIMARY KEY, MemberID Char(10) NOT NULL, BookID CHAR(10) NOT NULL, CheckoutDate DATE, ReturnDate DATE, LibrarianID CHAR(10) NOT NULL );
+CREATE TABLE Checkout (
+    CheckoutID CHAR(10) PRIMARY KEY,
+    MemberID CHAR(10) NOT NULL,
+    BookID CHAR(10) NOT NULL,
+    CheckoutDate DATE NOT NULL,
+    ReturnDate DATE DEFAULT NULL,
+    DueDate DATE DEFAULT NULL,
+    Fee DECIMAL(6, 2) DEFAULT 0.00 CHECK (Fee <= 999.99),
+    LibrarianID CHAR(10) NOT NULL,);
 INSERT INTO Checkout (CheckoutID, MemberID, BookID, CheckoutDate, ReturnDate, LibrarianID) VALUES
 ('C001', 'M001', 'B001', '2024-11-01', '2024-11-7','L001'),
 ('C002', 'M002', 'B002', '2024-11-02', '2024-11-4', 'L001'),
@@ -8,6 +16,27 @@ INSERT INTO Checkout (CheckoutID, MemberID, BookID, CheckoutDate, ReturnDate, Li
 ('C006', 'M002', 'B006', '2024-11-06', '2024-11-15', 'L001'),
 ('C007', 'M003', 'B007', '2024-11-07', NULL, 'L002');
 SELECT * FROM Books WHERE BookID NOT IN (SELECT BookID FROM Checkout);
-INSERT INTO Checkout (CheckoutID, MemberID, BookID, CheckoutDate, LibrarianID) VALUES ('C008', 'M001', 'B005', '2024-11-30', 'L002');
-UPDATE Checkout SET ReturnDate = DATE_ADD(CheckoutDate, INTERVAL 14 DAY);
+INSERT INTO Checkout (CheckoutID, MemberID, BookID, CheckoutDate, LibrarianID)
+VALUES ('C008', 'M001', 'B005', '2024-11-30', 'L002');
+UPDATE Checkout SET DueDate = DATE_ADD(CheckoutDate, INTERVAL 14 DAY);
 UPDATE Checkout SET ReturnDate = '2024-11-30' WHERE CheckoutID = 'C007'; 
+UPDATE Checkout SET Fee = CASE 
+WHEN DATEDIFF(ReturnDate, DueDate) > 0 THEN DATEDIFF(ReturnDate, DueDate) * 0.10 ELSE 0.00 END;
+SELECT AVG(Fee) AS AverageFee FROM Checkout;
+SELECT MemberID, SUM(Fee) AS TotalFees FROM Checkout GROUP BY MemberID ORDER BY TotalFees DESC;
+SELECT SUBSTRING_INDEX(MemberName, ' ', 1) AS FirstName FROM Members;
+CREATE VIEW LibrarianView AS
+SELECT 
+    c.CheckoutID,
+    m.MemberName,
+    b.BookTitle,
+    c.CheckoutDate,
+    c.ReturnDate,
+    c.Fee,
+    l.LibrarianName
+FROM Checkout c
+JOIN Members m ON c.MemberID = m.MemberID
+JOIN Books b ON c.BookID = b.BookID
+JOIN Librarians l ON c.LibrarianID = l.LibrarianID;
+CREATE USER 'librarian'@'%' IDENTIFIED BY 'pass123';
+GRANT SELECT ON library.LibrarianView TO 'librarian'@'%';
