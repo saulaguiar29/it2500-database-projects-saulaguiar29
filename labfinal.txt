@@ -1,0 +1,12 @@
+CREATE TABLE Orders ( OrderID CHAR(10) PRIMARY KEY, CustomerID CHAR(10) NOT NULL, ProductID CHAR(10) NOT NULL, UnitsSold INT(5) DEFAULT 0 CHECK(UnitsSold <= 9999) NOT NULL, SaleAmount DECIMAL(10,2) DEFAULT 0 CHECK (SaleAmount <= 999999.99) NOT NULL );
+INSERT INTO Orders (OrderID, CustomerID, ProductID, UnitsSold)
+VALUES 
+    ('O001', 'C001', 'P001', 100),
+    ('O002', 'C002', 'P002', 200),
+    ('O003', 'C001', 'P003', 150),
+    ('O004', 'C003', 'P004', 50),
+    ('O005', 'C004', 'P003', 100),
+    ('O006', 'C004', 'P002', 70),
+    ('O007', 'C002', 'P001', 120);
+SELECT * FROM Orders WHERE ProductID NOT IN (SELECT ProductID from Products);
+INSERT INTO Products (ProductID, ProductName, UnitPrice) VALUES ('P004', 'Gadget Z', 10.00);
