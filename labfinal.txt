@@ -8,7 +8,7 @@ VALUES
     ('O005', 'C004', 'P003', 100),
     ('O006', 'C004', 'P002', 70),
     ('O007', 'C002', 'P001', 120);
-SELECT * FROM Orders WHERE ProductID NOT IN (SELECT ProductID from Products);
+SELECT ProductID FROM Orders WHERE ProductID NOT IN (SELECT ProductID from Products);
 INSERT INTO Products (ProductID, ProductName, UnitPrice) VALUES ('P004', 'Gadget Z', 10.00);
 select * from Orders;
 SELECT  AVG(UnitsSold) from Orders;
